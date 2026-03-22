@@ -1,0 +1,16 @@
+---
+    - name: CHECK LOCAL INFO
+      hosts: CSR1kv
+      gather_facts: false
+      connection: local
+    
+      tasks:
+        - name: RUN SHOW VERSION
+          ios_command:
+            commands:
+              - show version
+          register: output
+    
+        - name: PRINT OUTPUT
+          debug:
+            var: output.stdout_lines
